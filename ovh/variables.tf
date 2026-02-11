@@ -16,7 +16,7 @@ variable "clients" {
   }))
 }
 
-variable "utilisateurs" {
+variable "users" {
   description = "Definition of all users to create."
   type = map(object({
     realm_name = string

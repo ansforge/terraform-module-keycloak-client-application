@@ -161,7 +161,7 @@ resource "keycloak_role" "keycloak-appli-metier-role" {
 }
 
 resource "keycloak_user" "keycloak-appli-metier-user" {
-  for_each = var.utilisateurs
+  for_each = var.users
 
   realm_id   = keycloak_realm.this[lower(each.value.realm_name)].id # (Required) The realm this user belongs to.
   username   = lower(each.value.username)                           # (Required) The unique username of this user
@@ -177,7 +177,7 @@ resource "keycloak_user" "keycloak-appli-metier-user" {
 }
 
 resource "keycloak_user_groups" "keycloak-appli-metier-user-groups" {
-  for_each = var.utilisateurs
+  for_each = var.users
 
   realm_id = keycloak_realm.this[lower(each.value.realm_name)].id  # (Required) The realm this group exists in.
   user_id  = keycloak_user.keycloak-appli-metier-user[each.key].id # (Required) The ID of the user this resource should manage groups for.
